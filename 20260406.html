@@ -37,6 +37,178 @@
         后期还需要学习一些前端构建工具：如webpack、gulp和babel
     </p>
     <h2>1.2 什么是HTML</h2>
+    <p>
+        HTML: Hyper Text Markup Language，超文本标记语言，是网页的标准语言，并不是一门编程语言，而是一门描述性的标记语言。
+    </p>
+    <b>语法</b><br>
+    < 标签页>内容< /标签页><br>
+    <b>说明</b>
+    <p>
+        学习HTML就是学习各种标签<br>
+        元素：标签页 + 内容 + /标签页
+    </p>
+
+    <br>
+    <br>
+    <br>
+    <b>由于第二章讲的是IDE，推荐的是HBuilder，故略过</b>
+    <br>
+    <br>
+    <br>
+
+    <h1>第三章：基本标签</h1>
+    <h2>3.1 HTML结构</h2>
+    <p>
+        1. 文档声明 : < !DOCTYPE html><br>
+        2. < html> < /html><br>
+        3. head<br>
+        4. body<br>
+    </p>
+    <h2>3.2 head标签</h2>
+    head里面通常只能放入6个标签<br>
+    title : 定义网页标题 <br>
+    meta<br>
+    link<br>
+    style<br>
+    script<br>
+    base<br>
+    <b>meta标签</b>
+    <p>
+        meta标签一般用于定义页面的特殊信息，如页面关键字、页面描述等。这些信息不是提供给用户看的，而是
+        提供给搜索引擎蜘蛛看的，即meta标签就是用来告诉”所有蜘蛛“这个页面是做什么的。<br>
+        meta标签中有两个重要的属性：<b>name</b>和<b>http-equiv</b>
+    </p>
+    <b>1.name属性</b>
+    <textarea>
+        <!DOCTYPE html>
+        <html>
+            <head>
+                <meta name="keywords" content="html学习，前端开发，后端开发"/>
+                <meta name="description" content="这是我进行html基础学习的笔记"/>
+                <meta name="author" content="waldosia">
+                <meta name="copyright" content="本网站所有内容都是原创，版权所有"/>
+            </head>
+        </html>
+    </textarea>
+    <p>
+        通过上面的例子，总结：<br>
+        keywords : 网页的关键字，可以是多个<br>
+        description : 网页的描述<br>
+        author : 网页的作者<br>
+        copyright : 版权信息<br>
+    </p>
+    <b>2.http-equiv属性</b>
+    <p>
+        meta标签中的http-equiv属性只有两个重要作用：定义网页所使用的编码，定义网页自动刷新跳转
+    </p>
+    <b>定义网页所使用的编码</b> ：< meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><br>
+    在HTML5中，可以简写为 < meta charset="UTF-8" /><br>
+    <b>定义网页自动刷新跳转</b> ：< meta http-equiv="refresh" content="6;url=http://www.baidu.com" /><br>
+    <b>style标签</b>
+    用于定义元素的css样式<br>
+    <b>script标签</b>
+    用于定义页面的js代码<br>
+    <b>link标签</b>
+    用于引入外部样式文件<br>
+    <b>base标签</b>
+    没有意义，可忽略<br>
+    <h2>body标签</h2>
+    <b>h标签</b> : 标题<br>
+    <b>p</b> : 段落<br>
+    <b>br</b> : 换行<br>
+    <em>以下是对文本进行修饰的标签，冒号后是具体的应用</em><br>
+    <b>strong、b</b> : <strong> strong粗体 </strong> <b> b粗体 </b><br>
+    <b>i、em、cite</b> : <i> i斜体 </i><em> em斜体 </em><cite> cite斜体 </cite><br>
+    <b>sup</b> : 上标<br> (a + b)<sup>2</sup>=a<sup>2</sup>+b<sup>2</sup>+2ab<br>
+    <b>sub</b> : 下标<br> 水的化学写法：H<sub>2</sub>O<br>
+    <b>s</b> : <s>中划线</s> <br>
+    <b>u</b> : <u>下划线</u> <br>
+    <b>big</b> : <big>大字号</big><br>
+    <b>small</b> : <small>小字号</small><br>
+    <b>hr</b> : 水平线 <hr><br>
+    <b>div</b> : 在后面学习css的过程中，为了控制某一块的样式，引入了div，划分区域<br>
+    <b>自闭合标签</b><br>
+    <b>块元素和行内元素</b><br>
+    <p>
+        块元素：在浏览器显示状态下独占一行的标签<br>
+        行内元素：那么就是可容纳其他元素的标签
+    </p>
+    <h2>HTML注释</h2>
+    <b>注释方式</b>：<xmp><!-- 注释的内容 --></xmp>
+
+    <br>
+    <br>
+    <br>
+
+    <h1>第四章 文本</h1>
+    <h2>4.1 文本简介</h2>
+    <h3>4.1.1 页面组成元素</h3>
+    <p>
+        一个静态页面组成：<br>
+        文字<br>
+        图片<br>
+        超链接<br>
+        音视频<br>
+    </p>
+    <h3>4.1.2 HTML文本</h3>
+    <b>特殊字符转义</b>
+    <h2>列表</h2>
+    <b>有序列表</b><br>
+    < ol><br>
+        < li>列表项1< /li><br>
+        < li>列表项2< /li><br>
+        < li>列表项3< /li><br>
+    < /ol><br>
+    <ol>
+        <li>列表项1</li>
+        <li>列表项2</li>
+        <li>列表项3</li>
+    </ol>
+    注意：ol标签和li标签需要配合一起使用，不可以单独使用，ol标签的子标签也只能是li标签，不能是其他标签。<br>
+    <b>type属性</b><br>
+    在默认情况下，有序列表使用数字作为列表项符号，可以使用type属性来改变列表项符号<br>
+    < ol type="属性值">< /ol><br>
+    <ul type="">
+        <li>属性值：列表项符号</li>
+        <li>1    : 1、2、3...</li>
+        <li>a    : a、b、c...</li>
+        <li>A    : A、B、C...</li>
+        <li>i    : i、ii、iii...</li>
+        <li>I    : I、II、III...</li>
+    </ul>
+
+    <b>无序列表</b>
+    < ul><br>
+        < li> < /li><br>
+    < /ul><br>
+    type属性取值：disc（实心圆）、circle（空心圆）、square（正方形）
+
+    <b>等学了css之后，有序列表和无序列表都可以不再使用type属性，而应使用list-style-type属性</b>
+    <hr>
+    <b>深入无序列表</b>
+    在实际的前端开发中，无序列表比有序列表更为实用。<br>
+    <strong>ol和ul元素的子元素只能是li元素，文本也不能直接放在ul元素内</strong>
+    <b>定义列表</b>
+    定义列表由两部分组成：名词和描述
+    < dl><br>
+        < dt>名词< /dt><br>
+        < dd>描述< /dd><br>
+        ...<br>
+    < /dl><br>
+    <dl>
+        <dt>名词</dt>
+        <dd>描述</dd>
+        ...
+    </dl>
+    dl:definition list 定义列表<br>
+    dt:definition term 定义名词<br>
+    dd:definition description 定义描述<br>
+
+    <h3>HTML语义化</h3>
+    <p>
+        我们可以用一堆div来实现无序列表的效果，即用某一个标签来代替另一个标签实现同样的效果，
+        要避开这种想法，因为我们写的代码是给浏览器理解的，给搜索引擎的。
+    </p>
     
 </body>
 
