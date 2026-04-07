@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>CSS基础学习</title>
+        <style type="text/css">
+            div{color:red;}
+            #father em {color: blue}
+            .father2 strong {color: chartreuse}
+            #js_px {color: black}
+            .indent2 {text-indent: 12px;}
+            table,th,td{border:1px solid silver;}
+            div span{background-color: yellow; border-collapse: collapse}
+        </style>
+    </head>
+
+    <body>
+        <h1>第十一章 CSS简介</h1>
+        <p>
+            <b>CSS是什么？</b><br>
+            CSS，指的是“Cascading Style Sheet(层叠样式表)"<br>
+            想要在一个页面引入CSS，共有以下三种方式：<br>
+            <b>1.外部样式表</b><br>
+            外部样式表是最理想的CSS引入方式。在实际开发中，为了提升网站的性能速度和可维护性，一般都会采用外部样式表，即把CSS代码和HTML代码单独放在不同文件中，然后在HTML文件中使用link标签来引入CSS文件。<br>
+            当样式需要被应用到多个页面时，外部样式表是最理想的选择。<br>
+            <em>语法</em>：< link rel="stylesheet" type="text/css" href="文件路径"><br>
+            rel是relative的缩写，取值是固定的，即"stylesheet"，表示引入的是一个样式表文件。<br>
+            type属性的取值也是固定的，即"text/css"，表示这是标准的CSS。<br>
+            href属性表示CSS文件的路径。<br>
+            如果使用外部样式表，必须使用link标签引入，而link标签是放在head标签内的。<br>
+            <b>2.内部样式表</b><br>
+            内部样式表，指的是把HTML代码和CSS代码放在同一个HTML文件中。其中，CSS代码放在style标签内，style标签是放在head标签内部的。<br>
+            语法：< style type="text/css"> ... < /style><br>
+            <div>人的成熟是由经历浇灌出来的，往往伴随着失去。</div>
+            <div>世间利刃万般，唯有过往最伤人。</div>
+            <div>一切顺利的话，我们的道路将不再交汇，但从来都不顺利。</div>
+            <b>3.行内样式表</b><br>
+            行内样式表与内部样式表类似，也是html代码和css代码放在同一个html文件中，但两者有着本质的区别：内部样式表的css代码是放在“style标签”内定义的，而行内样式表的css是在“标签的style属性”中定义的。<br>
+            <div style="color: green">我们无法判断一个瞬间的价值，直到它成为回忆。</div>
+            <b>css的import引入方式</b><br>
+            另外，我们可以通过@import的方式来引入css，但在实际开发中，我们极少使用这种方式，因为@import方式是先加载html后加载css，而link是先加载css后加载html。如果html在css之前加载，用户的体验感会很差。<br>
+        </p>
+
+        <hr>
+        <h1>第十二章 CSS选择器</h1>
+        <b>元素的id和class</b><br>
+        <b>id属性</b>：具有唯一性，即一个页面中相同的id只能出现一次<br>
+        <b>class属性</b>：类<br>
+        <b>选择器是什么？</b><br>
+        选中我们想要选中的元素的方式就是“选择器”。<br>
+        最常用的5种选择器：<br>
+        <b>1.元素选择器</b><br>
+        即选中相同的元素，例如选中页面中所有的div元素。<br>
+        <b>2.id选择器</b><br>
+        我们可以为元素设置一个id属性，然后针对这个id的元素定义css样式。<br>
+        对于id选择器，id名前面必须要加上前缀“#”，否则该选择器无法生效。<br>
+        <b>3.class选择器</b><br>
+        针对同一个class的元素进行css样式操作。<br>
+        class前面必须要加上(.)。<br>
+        <b>4.后代选择器</b><br>
+        就是选择元素内部某一种元素的所有元素：包括子元素和其他后代元素。<br>
+        举例：#father div {color: red;}
+        <div id="father">
+            在id为father的div标签中：<br>
+            <em>后代选择器例1</em><br>
+            <em>后代选择器例2</em><br>
+        </div>
+        <div class="father2">
+            在class为father2的div标签内：<br>
+            <strong>后代选择器例3</strong><br>
+            <strong>后代选择器例4</strong><br>
+        </div>
+        <b>5.群组选择器</b><br>
+        指的是同时对几个选择器进行相同的操作。<br>
+        语法：h3,p{width:100px;height:80px;}<br>
+        对于群组选择器，两个选择其之间必须要用英文逗号(,)隔开，不然无效。<br>
+        <strong>另外还有其他的比较复杂的选择器，等到后面学习。</strong>
+
+        <hr>
+        <h1>第十三章 字体样式</h1>
+        <b>字体样式属性</b><br>
+        <b> font-family </b> 字体类型 <br>
+        语法：font-family: 字体1,字体2,...,字体N;<br>
+        font-family可以指定多种字体，之所以定义多个字体类型，是因为每个人的电脑装的字体都不一样，有些可能没有安装你指定的字体，所有从左到右优先，如果不定义，将采用默认字体类型，也就是“宋体”<br>
+        <div>不指定字体</div>
+        <div style="font-family: 微软雅黑">微软雅黑字体</div>
+        <div id="bk_px" style="font-family: 'Times New Roman'">Times New Roman字体</div>
+        <b> font-size </b> 字体大小 <br>
+        取值有两种：一种是“关键字”，如small、medium、large等；另外一种是“像素值“，如10px、16px、21px等。<br>
+        在实际开发中，关键字方式基本不会用，因此只需要掌握像素值方式即可。<br>
+        <a href="#js_px">px是什么</a><br>
+        font-size的取值单位不仅仅是px，还有em、百分比等。<br>
+        <b> font-weight </b> 字体粗细 <br>
+        font-size指的是字体的大小，即”宽高“，weight指的是粗细，即”肥瘦“。<br>
+        取值有两种：<b>"100~900"的数值</b>和<b>关键字</b><br>
+        关键字取值：<br>
+        <b> normal </b> 正常（默认值）400 <br>
+        <b> lighter </b> 较细,对应数值100 <br>
+        <b> bold </b> 较粗 700 <br>
+        <b> bolder </b> 很粗 900 <br>
+        <b> font-style </b> 字体风格 <br>
+        在css中，我们可以使用font-sytle属性来定义斜体效果。<br>
+        语法：font-style: 取值<br>
+        <em>normal</em>正常（默认值）<br>
+        <em>italic</em> 斜体<br>
+        <em>oblique</em> 斜体<br>
+        有些字体是由斜体italic属性，但有些字体却没有italic属性。oblique是让没有italic属性的字体也能够有斜体效果。<br>
+        <b> color </b> 字体颜色 <br>
+        两种取值：<b>关键字</b>和<b>十六进制RGB值</b>，其实还有RGBA、HSL等，这是属于CSS3的内容。<br>
+        关键字就是颜色的英文名称，如red、blue、green等。GRB也常见。
+
+        <h2>CSS的注释方式</h2>
+        语法：/* 注释的内容 */
+
+        <hr>
+        <h1>第十四章 文本样式</h1>
+        <p>
+            字体样式针对的是“文字本身“的形体效果，而文本样式针对的是“整个段落”的排版效果。字体样式注重个体，文本样式注重整体。因此在CSS中，特意使用了“font“和”text“两个前缀来区分这两类样式。<br>
+            在CSS中，常见的文本样式如下所示：<br>
+            <table>
+                <caption>文本样式属性</caption>
+                <thead>
+                    <tr>
+                        <th>属性</th>
+                        <th>说明</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>text-indent</td>
+                        <td>首行缩进</td>
+                    </tr>
+                    <tr>
+                        <td>text-align</td>
+                        <td>水平对齐</td>
+                    </tr>
+                    <tr>
+                        <td>text-decoration</td>
+                        <td>文本修饰</td>
+                    </tr>
+                    <tr>
+                        <td>text-transform</td>
+                        <td>大小写转换</td>
+                    </tr>
+                    <tr>
+                        <td>line-height</td>
+                        <td>行高</td>
+                    </tr>
+                    <tr>
+                        <td>letter-spacing、word-spacing</td>
+                        <td>字母间距、词间距</td>
+                    </tr>
+                </tbody>
+            </table>
+        </p>
+        <b>1.首行缩进：text-indent</b><br>
+        <p style="text-indent: 10px">
+            p元素的首行是不会自动缩进的，因此我们在html中往往使用6个空格来实现缩进两个字的空格。但这种方式会导致冗余代码很多。<br>
+            在CSS中，我们可以使用text-indent属性来定义p元素的首行缩进。<br>
+            语法：text-indent:像素值;<br>
+            例如这一段文字。<br>
+        </p>
+        <b>2.水平对齐：text-align</b><br>
+        <p>
+            在CSS中，我们可以使用text-align属性来控制文本在水平方向上的对齐方式。<br>
+            语法：text-align: 取值;<br>
+            取值：left、center、right<br>
+        </p>
+        <p style="text-align: left">
+            左对齐：当千言万语无法传达时，泪水会替我说出那些话。
+        </p>
+        <p style="text-align: center">
+            居中对齐：当千言万语无法传达时，泪水会替我说出那些话。
+        </p>
+        <p style="text-align: right">
+            右对齐：当千言万语无法传达时，泪水会替我说出那些话。
+        </p>
+        <b>3.文本修饰：text-decoration</b><br>
+        <p>
+            在CSS中，我们可以使用text-decoration属性来定义文本的修饰效果（下划线、中划线、下划线）。<br>
+            语法：text-decoration: 取值;<br>
+            <b>none</b>去除所有的划线效果（默认值）<br>
+            <b>underline</b>下划线<br>
+            <b>line-through</b>中划线<br>
+            <b>overline</b>顶划线<br>
+            在html学习中，我们使用s元素实现中划线，u元素实现下划线。但是有了CSS之后，我们都是使用text-decoration属性来实现。记住一点：在前端开发中，外观控制一般使用CSS，而不是使用标签来实现，这更加符合结构与样式分离的原则，能够
+            提高代码的可读性和可维护性。
+        </p>
+        <p style="text-decoration: underline">
+            这是下划线效果
+        </p>
+        <p style="text-decoration: line-through">
+            这是中划线效果
+        </p>
+        <p style="text-decoration: overline">
+            这是顶划线效果
+        </p>
+        <b>中划线的用途分析</b><br>
+        <p>
+            <b>下划线</b>一般用于标明文章中的重点。<br>
+            <b>中划线</b>常出现在电商网站中，一般用于促销。<br>
+            <b>顶划线</b>很少见。<br>
+        </p>
+        <b>4.大小写：text-transform</b>
+        <p>
+            使用text-transform属性来将文本进行大小写转换。<br>
+            语法：text-transform: 取值;<br>
+            属性值：<br>
+            <b>none</b>无转换（默认值）<br>
+            <b>uppercase</b>转换为大写<br>
+            <b>lowercase</b>转换为小写<br>
+            <b>capitalize</b>每个英文单词首字母转换为大写<br>
+        </p>
+        <p style="text-transform: uppercase">
+            Hi,Sirl,How do you say goodbye to someone you can't imagine living without?<br>
+            The question is too difficult to answer,what would you say?<br>
+            I didn't say goodbye, I didn't say anything,I just walked away.<br>
+            Are you still feeling sad?<br>
+            Of course,But you know,Not every encounter has an end,But Each meeting carries some meanings.<br>
+            Yes,some people are there to help you grow.<br>
+            I wish you happiness.
+        </p>
+        <p style="text-transform: lowercase">
+            Hi,Sirl,How do you say goodbye to someone you can't imagine living without?<br>
+            The question is too difficult to answer,what would you say?<br>
+            I didn't say goodbye, I didn't say anything,I just walked away.<br>
+            Are you still feeling sad?<br>
+            Of course,But you know,Not every encounter has an end,But Each meeting carries some meanings.<br>
+            Yes,some people are there to help you grow.<br>
+            I wish you happiness.
+        </p>
+        <p style="text-transform: capitalize">
+            Hi,Sirl,How do you say goodbye to someone you can't imagine living without?<br>
+            The question is too difficult to answer,what would you say?<br>
+            I didn't say goodbye, I didn't say anything,I just walked away.<br>
+            Are you still feeling sad?<br>
+            Of course,But you know,Not every encounter has an end,But Each meeting carries some meanings.<br>
+            Yes,some people are there to help you grow.<br>
+            I wish you happiness.
+        </p>
+        <b>5.行高：line-height</b><br>
+        <p>
+            在CSS中，我们可以使用line-height属性来控制一行文本的高度。很多书也称”行间距“，这是很不严谨的叫法。行高是一行的高度，行间距是两行文本之间的距离，概念完全不同。<br>
+            语法：line-height: 像素值;<br>
+        </p>
+        <hr>
+        <p style="line-height: 30px">
+            我早晨九点上班，晚上五点半下班，工作轻松，自由的时间很多。下班后去地下食堂打饭，每天都保证至少吃一个鸡蛋。偶尔自己下厨做个晚饭，也会和同事们下了班嘻嘻哈哈出去吃。
+            周末我会尽量把时间安排充实，比如陪父母逛一逛公园，一起买菜，比如和朋友一起去音乐节嗨，偶尔和让我心动的男孩子聊聊天约个饭。夏天了，我准备学一学打羽毛球。可没人知道，
+            我这几年唯一真心快乐并且最快乐的时候是有一次做梦梦见了你，我们去觅食，我和你叽叽喳喳说着各种大言不惭琐碎无聊的话，你仔细听着，温柔地笑着回应我。我们一起穿越汹涌的人群，
+            我慌乱中抓住你的手，你转身把我拥入怀中。我抬起头，看着你笑着从身后变出了一盒鲜红的草莓。<br>
+            这个梦支撑着我走过春夏秋冬一年又一年。
+        </p>
+        <hr>
+        <p style="line-height: 50px">
+            我早晨九点上班，晚上五点半下班，工作轻松，自由的时间很多。下班后去地下食堂打饭，每天都保证至少吃一个鸡蛋。偶尔自己下厨做个晚饭，也会和同事们下了班嘻嘻哈哈出去吃。
+            周末我会尽量把时间安排充实，比如陪父母逛一逛公园，一起买菜，比如和朋友一起去音乐节嗨，偶尔和让我心动的男孩子聊聊天约个饭。夏天了，我准备学一学打羽毛球。可没人知道，
+            我这几年唯一真心快乐并且最快乐的时候是有一次做梦梦见了你，我们去觅食，我和你叽叽喳喳说着各种大言不惭琐碎无聊的话，你仔细听着，温柔地笑着回应我。我们一起穿越汹涌的人群，
+            我慌乱中抓住你的手，你转身把我拥入怀中。我抬起头，看着你笑着从身后变出了一盒鲜红的草莓。<br>
+            这个梦支撑着我走过春夏秋冬一年又一年。
+        </p>
+        <hr>
+        <b>6.间距：letter-spacing、word-spacing</b><br>
+        <p>
+            在CSS中，我们可以使用letter-spacing属性来控制字与字之间的距离。<br>
+            语法：letter-spacing:像素值;<br>
+            相同的，使用word-spacing来控制单词和单词之间的距离。
+        </p>
+        <p style="letter-spacing: 1px">
+            一生忙碌不得闲，得闲已与山同眠。
+        </p>
+        <p style="letter-spacing: 3px">
+            一生忙碌不得闲，得闲已与山同眠。
+        </p>
+        <p style="word-spacing: 3px">
+            I like you.
+        </p>
+        <p style="word-spacing: 7px">
+            I like you.
+        </p>
+        <hr>
+        <h1>第十五章 边框样式</h1>
+        <b>边框样式属性</b><br>
+        <b>border-width</b>边框的宽度<br>
+        <p class="indent2">
+            用于定义边框的宽度，取值是一个像素值。
+        </p>
+        <b>border-style</b>边框的外观<br>
+        <p class="indent2">
+            用于定义边框的外观，取值：<b>none</b>（无样式）、<b>dashed</b>（虚线）、<b>solid</b>（实线）。还有其他，但几乎用不上。<br>
+        </p>
+        <b>border-color</b>边框的颜色<br>
+        <p class="indent2">
+            取值可以是”关键字“或RGB值。
+        </p>
+        <b>说明：上述所有都是边框线的控制。</b>
+        <b>简写形式</b><br>
+        语法：border：1px solid red;<br>
+        <b>局部样式</b><br>
+        <p>
+            一个元素其实有4条边：上下左右。可以进行单独设置：<br>
+            border-top-width:1px;<br>
+            border-bottom-style: dot;<br>
+            border-left-red: green;<br>
+            border-right: 2px solid red<br>
+        </p>
+        <hr>
+        <h1>第十六章 列表样式</h1>
+        <b>列表项符号：list-style-type</b>
+        <p>
+            在HTML中，对于有序列表和无序列表的列表项符号，都是通过type属性来定义的。根据结构和样式应该是分离的原则，我们需要在CSS中实现定义列表项符号<br>
+            语法：list-style-type: 取值;<br>
+            <b>说明</b>：list-style-type属性是针对ol或者ul的，而不是li元素。其中，list-style-type属性取值如下所示：<br>
+            <b>decimal</b>阿拉伯数字：1、2、3...<br>
+            <b>lower-roman</b>小写罗马数字<br>
+            <b>upper-roman</b>大写罗马数字<br>
+            <b>low-alpha</b>小写英文字母<br>
+            <b>upper-alpha</b>大写英文字母<br>
+            <b>nont</b>去除列表项符号<br>
+        </p>
+        <b>列表项图片：list-sytle-image</b><br>
+        <p>
+            用于自定义列表项符号。<br>
+            语法：list-style-image:url(图片路径);<br>
+        </p>
+        <hr>
+        <h1>第十七章 表格样式</h1>
+        <b>表格标题位置：caption-side</b>
+        <p>
+            在CSS中，表格标题默认在表格的上方，我们可以使用caption-side属性来控制表格标题的位置。<br>
+            语法：caption-side:取值;<br>
+            取值只有2个，<b>top</b>和<b>bottom</b>
+            top: 标题在顶部（默认值）；bottom: 标题在底部。<br>
+        </p>
+        <b>表格边框合并：border-collapse</b>
+        <p>
+            从前面的学习知道，在表格加入边框的页面效果中，单元格之间是有一定空隙的。但在实际开发中，为了让表格更加美观，我们一般会把
+            单元格之间的空隙去除。<br>
+            语法：border-collapse:取值;<br>
+            取值只有两个：sepapate（边框分开，有空隙（默认值））和collapse（边框合并，无空隙）。<br>
+        </p>
+        <table style="border-collapse: collapse">
+            <caption>表格标题</caption>
+            <thead>
+                <tr>
+                    <th>表头单元格1</th>
+                    <th>表头单元格2</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>表行单元格1</td>
+                    <td>表行单元格2</td>
+                </tr>
+                <tr>
+                    <td>表行单元格3</td>
+                    <td>表行单元格4</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td>表行单元格5</td>
+                    <td>表行单元格6</td>
+                </tr>
+            </tfoot>
+        </table>
+        <b>表格边框间距：border-spacing</b><br>
+        <p>
+            在实际开发过程中，有时候我们需要定义一下表格边框的间距，使用border-spacing。<br>
+            语法：border-spacing:像素值<br>
+        </p>
+        <table style="border-spacing: 3px">
+            <caption>表格标题</caption>
+            <thead>
+            <tr>
+                <th>表头单元格1</th>
+                <th>表头单元格2</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>表行单元格1</td>
+                <td>表行单元格2</td>
+            </tr>
+            <tr>
+                <td>表行单元格3</td>
+                <td>表行单元格4</td>
+            </tr>
+            </tbody>
+            <tfoot>
+            <tr>
+                <td>表行单元格5</td>
+                <td>表行单元格6</td>
+            </tr>
+            </tfoot>
+        </table>
+        <b>note:</b>border-spacing:0px与border-collpase:collpase效果不同，前者是两条边框，后者一条。<br>
+
+        <hr>
+        <h1>第十八章 图片样式</h1>
+        <b>图片大小</b><br>
+        <p>
+            使用width和height这两个属性来定义图片大小，即宽度和高度。<br>
+            语法：width：像素值;height:像素值;<br>
+        </p>
+        <img src="C:\Users\user\Pictures\beauty.png" style="width: 200px;"><br>
+        <b>图片边框</b><br>
+        <p>
+            对于图片的边框，也是使用border属性来定义的。<br>
+            语法：border:1px solid red;
+        </p>
+        <img src="C:\Users\user\Pictures\beauty.png" style="width: 200px;border: 1px solid red"><br>
+        <b>图片对齐</b><br>
+        <p>
+            <b>1.水平对齐</b><br>
+            在css中，使用text-align属性来定义图片的水平对齐方式。<br>
+            语法: text-align:取值;<br>
+            属性取值有3个: left、center、right。<br>
+            <b>2.垂直对齐</b>
+            使用vertical-align属性来定义图片的垂直对齐方式。<br>
+            语法：vertical-align: 取值;<br>
+            属性取值: top、middle、baseline、bottom
+        </p>
+        <img src="C:\Users\user\Pictures\beauty.png" style="width: 200px;vertical-align: top"><br>
+        <img src="C:\Users\user\Pictures\beauty.png" style="width: 200px;vertical-align: middle"><br>
+        <img src="C:\Users\user\Pictures\beauty.png" style="width: 200px;vertical-align: baseline"><br>
+        <img src="C:\Users\user\Pictures\beauty.png" style="width: 200px;vertical-align: bottom"><br>
+
+        <b>文字环绕：float</b><br>
+        <p>
+            网页布局中，常常遇到图文混排的情况，可以使用float属性来实现文字环绕图片的效果。<br>
+            语法：float:取值;<br>
+            float属性取值只有两个：left、right。<br>
+        </p>
+        <img src="C:\Users\user\Pictures\beauty.png" style="width: 100px;float: left">
+        我早晨九点上班，晚上五点半下班，工作轻松，自由的时间很多。<br>
+        下班后去地下食堂打饭，每天都保证至少吃一个鸡蛋。偶尔自己下厨做个晚饭，也会和同事们下了班嘻嘻哈哈出去吃。<br>
+        周末我会尽量把时间安排充实，比如陪父母逛一逛公园，一起买菜，比如和朋友一起去音乐节嗨，偶尔和让我心动的男孩子聊聊天约个饭。<br>
+        夏天了，我准备学一学打羽毛球。可没人知道， 我这几年唯一真心快乐并且最快乐的时候是有一次做梦梦见了你，我们去觅食，我和你叽叽喳喳说着各种大言不惭琐碎无聊的话，你仔细听着，温柔地笑着回应我。我们一起穿越汹涌的人群，
+        我慌乱中抓住你的手，你转身把我拥入怀中。我抬起头，看着你笑着从身后变出了一盒鲜红的草莓。<br>
+        这个梦支撑着我走过春夏秋冬一年又一年。<br><br>
+        <img src="C:\Users\user\Pictures\beauty.png" style="width: 100px;float: right">
+        我早晨九点上班，晚上五点半下班，工作轻松，自由的时间很多。<br>
+        下班后去地下食堂打饭，每天都保证至少吃一个鸡蛋。偶尔自己下厨做个晚饭，也会和同事们下了班嘻嘻哈哈出去吃。<br>
+        周末我会尽量把时间安排充实，比如陪父母逛一逛公园，一起买菜，比如和朋友一起去音乐节嗨，偶尔和让我心动的男孩子聊聊天约个饭。<br>
+        夏天了，我准备学一学打羽毛球。可没人知道， 我这几年唯一真心快乐并且最快乐的时候是有一次做梦梦见了你，我们去觅食，我和你叽叽喳喳说着各种大言不惭琐碎无聊的话，你仔细听着，温柔地笑着回应我。我们一起穿越汹涌的人群，
+        我慌乱中抓住你的手，你转身把我拥入怀中。我抬起头，看着你笑着从身后变出了一盒鲜红的草莓。<br>
+        这个梦支撑着我走过春夏秋冬一年又一年。<br><br>
+        <hr>
+        <h1>第十九章 背景样式</h1>
+        <p>
+            在CSS中，背景样式包括两个方面：<b>背景样色</b>和<b>背景图片</b><br>
+            我们使用的是background-color属性来定义“背景颜色”，而定义“背景图片”则比较复杂，涉及以下属性：<br>
+            <b>background-image</b>定义背景图片地址<br>
+            语法：background-image:url(图片路径);
+            <b>background-repeat</b>定义背景图片重复，如横向重复、纵向重复<br>
+            取值：<b>repeat</b>（在水平方向和垂直方向上同时平铺（默认值））、<b>repeat-x</b>（水平方向）、<b>repeat-y</b>（垂直方向）、<b>no-repat</b>（不平铺）<br>
+            <b>background-position</b>定义背景图片位置<br>
+            常用取值有两种：<b>像素值</b>和<b>关键字</b><br>
+            <b>像素值</b>: 需要同时设置水平方向和垂直方向的数值。例如“background-position:12px 24px"，表示背景图片距离该元素左上角的水平方向距离为12px，垂直方向距离24px。<br>
+            <b>关键字</b>: top left、top center、top right、left center、center center、right center、bottom left、bottom center、bottom right<br>
+            <b>background-attachment</b>定义背景图片固定<br>
+            语法：background-attachment: 取值;<br>
+            取值只有两个：scroll(随元素一起滚动）（默认值）和fixed（固定不动）。<br>
+        </p>
+        <div>
+            <span>top left</span>
+            <span>top center</span>
+            <span>top right</span>
+            <br>
+            <span>left center</span>
+            <span>center center</span>
+            <span>right center</span>
+            <br>
+            <span>bottom left</span>
+            <span>bottom center</span>
+            <span>bottom right</span>
+        </div>
+
+        <hr>
+        <h1>第二十章 超链接样式</h1>
+
+        <h1>附录</h1>
+        <div id="js_px">
+            <b>px是什么</b><br>
+            px全称是pixel（像素），1像素指的是一张图片中最小的点，或者是计算机屏幕最小的点。<br>
+            一张图片是由很多小的小方点组成的，这些方点就是像素，因此图片放大会失真。如果说一台屏幕的分辨率是800px*600px，指的就是”屏幕宽800个小方点，高是600个小方点“。<br>
+            严格来说，px属于相对单位，因为屏幕分辨率的不同，1px的大小也是不同的。例如，windows系统的分辨率为每英寸96px，Mac系统的分辨率为每英寸72px。<br>
+            如果不考虑屏幕分辨率，我们也可以把px当做绝对单位来看。<br>
+            <a href="#bk_px">回到原点</a>
+        </div>
+    </body>
+</html>
