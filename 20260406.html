@@ -209,7 +209,284 @@
         我们可以用一堆div来实现无序列表的效果，即用某一个标签来代替另一个标签实现同样的效果，
         要避开这种想法，因为我们写的代码是给浏览器理解的，给搜索引擎的。
     </p>
-    
+    <h1>第六章：表格</h1>
+    在html中，一个表格一般由以下三个部分组成。<br>
+    表格：table标签<br>
+    行：tr标签, table row<br>
+    单元格：td标签, table data cell<br>
+    标题：caption<br>
+    表头单元格：th, table header cell<br>
+    表头：thead
+    表身：tbody
+    表脚：tfoot
+    <b>语法</b><br>
+
+    <table>
+        <caption>表格标题</caption>
+        <thead>
+            <tr>
+                <th>表头单元格1</th>
+                <th>表头单元格2</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>表行单元格1</td>
+                <td>表行单元格2</td>
+            </tr>
+            <tr>
+                <td>表行单元格3</td>
+                <td>表行单元格4</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td>标准单元格5</td>
+                <td>标准单元格6</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <p>
+        在设计表格时，需要合并单元格，我们可以使用rowspan和colspan属性来实现。
+    </p>
+
+    <table>
+        <caption>rowspan属性</caption>
+        <thead>
+        <tr>
+            <th>表头单元格1</th>
+            <th>表头单元格2</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td rowspan="2">行合并</td>
+            <td>表行单元格2</td>
+        </tr>
+        <tr>
+            <td>表行单元格3</td>
+        </tr>
+        <tr>
+            <td colspan="2">标准单元格4</td>
+            <td>标准单元格</td>
+        </tr>
+        <tr>
+            <td>标准单元格5</td>
+            <td>标准单元格6</td>
+        </tr>
+        </tbody>
+        <tfoot>
+        <tr>
+            <td>标准单元格7</td>
+        </tr>
+
+        </tfoot>
+    </table>
+
+    <h1>第七章 图片</h1>
+    插入图片的标签：img<br>
+    img的三个属性：src、alt、title<br>
+    src: 图片的路径，在开发中，几乎都使用相对路径<br>
+    alt: 当图片加载不出来的时候，页面会显示alt中的文字，是给搜索引擎看的。<br>
+    title: 鼠标指针移到图片上时，会显示title中的文字<br>
+    <img src="C:\\Users\\user\\Pictures\\beauty.png" alt="beauty" title="I like">
+    <p>
+        在网页中，图片格式分为两种：“位图”和“矢量图”。<br>
+        位图，又叫做“像素图”，它是由像素点组成的图片，对于位图来说，放大照片后，图片会失真；缩小图片后也会失真。<br>
+        在实际的开发中，最常见的位图的图片格式有三种：jpg(jepg)、png、gif。<br>
+        jpg格式可以很好处理大面积色调的图片，适合存储颜色丰富的复杂图片，如照片、高清图片等。此外，jpg格式的图片体积较大，并且不支持保存透明背景。<br>
+        png格式是一种无损格式，可以无损压缩以保证页面打开速度。此外，png格式的图片体积较小，并且支持保存透明背景，不过不适合存储颜色丰富的图片。<br>
+        gif格式的图片效果最差，不过它适合制作动画。<br>
+        <b>矢量图</b>，又叫做“向量图”，是以一种数学描述的方式来记录内容的图片格式。举个例子，我们可以使用y=kx来绘制一条直线，当k取不同值时可以绘制不同角度的直线。<br>
+        矢量图最大的优点是不论放大、缩小或旋转等，都不会失真。最大的缺点就是难以表现色彩丰富的图片。<br>
+        矢量图常见的格式有：ai、cdr、fh、swf，其中swf格式比较常见，指的是flash动画。<br>
+        在网页中，很少用到矢量图，除非是一些字体图标。<br>
+    </p>
+
+    <h1>第八章 超链接</h1>
+    <a href="https://www.baidu.com">文本或图片</a><br>
+    超链接的属性：<b>target</b> <br>
+    <table>
+        <caption>target属性取值</caption>
+        <thead>
+            <tr>
+                <th>属性值</th>
+                <th>说明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>_self</td>
+                <td>在本窗口打开链接（默认值）</td>
+            </tr>
+            <tr>
+                <td>_blank</td>
+                <td>在新窗口打开链接</td>
+            </tr>
+            <tr>
+                <td>_parent</td>
+                <td>在父窗口打开链接</td>
+            </tr>
+            <tr>
+                <td>_top</td>
+                <td>在顶层窗口打开超链接</td>
+            </tr>
+        </tbody>
+    </table>
+    <a href="https://redcrane.cn" target="_blank">blank</a><br>
+    <a href="https://redcrane.cn" target="_parent">parent</a><br>
+    <a href="https://redcrane.cn" target="_top">top</a><br>
+    <p>
+        超链接分为两种：外部链接、内部链接，其中内部链接中还有一种锚点链接，锚点链接需要定义以下两个参数。
+        <b>目标元素的id</b>和<b>a标签的href属性指向该id</b>
+    </p>
+
+    <h1>第九章 表单</h1>
+    <b>表单标签：</b>form、input、textarea、select和option<br>
+    <p>
+        根据外观划分，可以分为以下8种。<br>
+        <b>单行文本框</b><br>
+        <b>密码文本框</b><br>
+        <b>单选框</b><br>
+        <b>复选框</b><br>
+        <b>按钮</b><br>
+        <b>文件上传</b><br>
+        <b>多行文本框</b><br>
+        <b>下拉列表</b><br>
+    </p>
+    <b>form标签</b>
+    <p>
+        和table标签一样，表格的tr、td、td等都必须放在table中，创建一个表单，所有的表单标签都需要放在form标签内部。
+    </p>
+    语法：<br>
+    < form>
+        各种表单标签
+    < /form>
+
+    <form>
+        <input type="text" value="input标签，text类型，单行文本框" /><br>
+        <input type="password" value="input, password类型，12345678" /><br>
+        <textarea>textarea标签：多行文本框</textarea><br>
+        <select>
+            <option>HTML</option>
+            <option>CSS</option>
+            <option>JS</option>
+        </select>
+    </form>
+
+    <b>form标签属性</b>
+    <table>
+        <caption>form标签属性</caption>
+        <thead>
+            <tr>
+                <th>属性</th>
+                <th>说明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>name</td>
+                <td>表单名称</td>
+            </tr>
+            <tr>
+                <td>method</td>
+                <td>提交方式</td>
+            </tr>
+            <tr>
+                <td>action</td>
+                <td>提交地址</td>
+            </tr>
+            <tr>
+                <td>target</td>
+                <td>打开方式</td>
+            </tr>
+            <tr>
+                <td>enctype</td>
+                <td>编码方式</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>
+        <b>name</b>：在一个页面中，表单可能不止一个，为了区分，使用name属性来给表单命名。<br>
+        <b>method</b>：用于指定表单数据使用哪一种http提交方法，两个取值：get、post，get的安全性较差，post安全性较好，因此在实际开发中，大多数情况下使用post<br>
+        <b>action</b>：用于指定表单数据提交到哪一个地支进行处理<br>
+        <b>target</b>: 指定窗口的打开方式，一般情况下只会用“_blank"这一个属性值。<br>
+        <b>enctype</b>: 用于指定表单数据提交的编码方式，一般情况下不需要设置，除非用到上传文件功能。<br>
+    </p>
+
+    <b>input标签</b>
+    <p>
+        <b>type属性取值</b>
+        <b>text</b>: 单行文本框 <br>
+        <b>password</b>: 密码文本框 <br>
+        <b>radio</b>: 单选框<br>
+        <b>checkbox</b>: 多选框<br>
+        <b>button/submit/reset</b>: 按钮<br>
+        <b>file</b>: 文件上传<br>
+        <hr>
+        <b>单行文本框</b><br>
+        value: 单行文本框的默认值<br>
+        size: 单行文本框长度<br>
+        maxlength: 单行文本框中最多可以输入的字符数<br>
+        <b>密码文本框</b><br>
+        属性：value、size、maxlength<br>
+        <b>单选框</b><br>
+        <b>name属性</b>：单选按钮所在的组名<br>
+        <b>value属性</b>：单选按钮的取值<br>
+        <b>checked</b>: 默认情况下选中<br>
+
+        <b>复选框</b>
+        属性：name、value、checked<br>
+        <b>按钮</b><br>
+        常见的按钮分为3种：普通按钮(button)、提交按钮(submit)、重置按钮(reset)<br>
+        <b>普通按钮button</b><br>
+        value属性：按钮上的字<br>
+        <b>提交按钮</b><br>
+        在html中，提交按钮一般都是用来给服务器提交数据的，可以把提交按钮看成是一种特殊功能的普通按钮。<br>
+        <b>重置按钮</b><br>
+        一般用来清楚用户在表单中输入的内容，也可看作是具有特殊功能的普通按钮。<br>
+        <b>文件上传</b><br>
+        文件上传也是使用input标签来实现的，其中的type属性取值为”file"。<br>
+        <b>多行文本框</b><br>
+        属性：<b>rows、cols、value</b>
+        <b>下拉列表</b>
+        下拉列表是由select和option这两个标签配合使用来表示的。<br>
+        select标签常用的属性有两个：<br>
+        <b>multiple</b>: 设置下拉列表可以选择多项<br>
+        <b>size</b>: 设置下拉列表显示几个列表项，取值为整数<br>
+        option标签属性：<br>
+        <b>selected</b>：是否选中<br>
+        <b>value</b>: 选项值<br>
+    </p>
+    <input type="text" value="单行文本框, size=10,maxlength=9" size="10" maxlength="9"><br>
+    <input type="text" value="单行文本框, size=20,maxlength=9" size="20" maxlength="9"><br>
+    <input type="password" value="password 密码文本框" size=" 15" maxlength="17"><br>
+    <input type="radio" name="gender" value="男" checked>男<br>
+    <input type="radio" name="gender" value="女">女<br>
+    <input type="button" value="普通按钮"><br>
+    <input type="submit" value="提交按钮"><br>
+    <input type="reset" value="取值"><br>
+    <input type="file"><br>
+    <textarea rows="5" cols="10" value="请输入内容">请输入内容</textarea><br>
+    <form method="post">
+        <select multiple>
+            <option>HTML</option>
+            <option>CSS</option>
+            <option>JS</option>
+        </select>
+    </form>
+
+    <hr>
+    <h1>第十章 框架</h1>
+    <b>iframe标签</b><br>
+    <p>
+        在html中，我们可以使用iframe标签来实现一个内嵌框架，即在当前网页再嵌入另外一个网页。<br>
+        语法：< iframe src="链接地址" width=“数值” depth="数值"> < /iframe>
+        <b>src</b>: 必选项，用于定义链接页面的地址。<br>
+        <b>width、depth</b>: 可选项，分别用于定义框架的宽度和高度。
+    </p>
+    <iframe src="http://www.redcrane.cn" width="500" height="300">百度搜索</iframe>
 </body>
 
 </htmL>
